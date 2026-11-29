@@ -651,7 +651,7 @@ export default function CustomerDashboard() {
                   <span>{(t['cust_hawassa_sidama'] || 'Hawassa, Sidama')}</span>
                 </div>
                 <p className="text-xs text-blue-100 font-medium">
-                  {(t['cust_select_an_action_below_to_get_started'] || 'Select an action below to get started')}
+                  {lang === 'am' ? 'የህዝብ አገልግሎቶችዎ አጠቃላይ እይታ' : 'Overview of your public services'}
                 </p>
               </div>
             </div>
@@ -757,111 +757,6 @@ export default function CustomerDashboard() {
               </div>
             );
           })()}
-
-          {/* B. Main Action Buttons (Section 2.B) */}
-          <div>
-            <div className="flex items-center justify-between mb-3.5">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                {(t['cust_what_would_you_like_to_do'] || 'What would you like to do?')}
-              </h3>
-              <span className="text-xs text-slate-400">
-                {(t['cust_quick_actions'] || 'Quick Actions')}
-              </span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {/* 1. Apply for Service */}
-              <button
-                onClick={() => setActiveSection('apply')}
-                className="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200/90 dark:border-slate-700 shadow-xs hover:border-[#314ea1] dark:hover:border-blue-400 hover:shadow-md transition-all text-left flex flex-col justify-between group cursor-pointer relative overflow-hidden"
-              >
-                <div className="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#314ea1] dark:text-blue-300 flex items-center justify-center mb-3 group-hover:bg-[#314ea1] group-hover:text-white transition-colors">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-                  </svg>
-                </div>
-                <div>
-                  <h4 className="font-bold text-slate-900 dark:text-white text-base group-hover:text-[#314ea1] dark:group-hover:text-blue-400 transition-colors">
-                    {(t['cust_apply_for_a_service'] || 'Apply for a Service')}
-                  </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                    {(t['cust_start_a_new_service_application'] || 'Start a new service application')}
-                  </p>
-                </div>
-                <span className="mt-3 text-xs font-bold text-[#314ea1] dark:text-blue-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  {(t['cust_start_application'] || 'Start Application')} →
-                </span>
-              </button>
-
-              {/* 2. Check My Applications */}
-              <button
-                onClick={() => setActiveSection('applications')}
-                className="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200/90 dark:border-slate-700 shadow-xs hover:border-emerald-500 dark:hover:border-emerald-400 hover:shadow-md transition-all text-left flex flex-col justify-between group cursor-pointer relative overflow-hidden"
-              >
-                <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center mb-3 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
-                </div>
-                <div>
-                  <h4 className="font-bold text-slate-900 dark:text-white text-base group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors">
-                    {(t['cust_check_my_applications'] || 'Check My Applications')}
-                  </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                    {(t['cust_see_progress_of_submitted_applications'] || 'See progress of submitted applications')}
-                  </p>
-                </div>
-                <span className="mt-3 text-xs font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  {(t['cust_view_progress'] || 'View Progress')} ({activeApplications}) →
-                </span>
-              </button>
-
-              {/* 3. Check My Queue */}
-              <button
-                onClick={() => setActiveSection('queue')}
-                className="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200/90 dark:border-slate-700 shadow-xs hover:border-amber-500 dark:hover:border-amber-400 hover:shadow-md transition-all text-left flex flex-col justify-between group cursor-pointer relative overflow-hidden"
-              >
-                <div className="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 flex items-center justify-center mb-3 group-hover:bg-amber-500 group-hover:text-white transition-colors">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
-                  </svg>
-                </div>
-                <div>
-                  <h4 className="font-bold text-slate-900 dark:text-white text-base group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
-                    {(t['cust_check_my_queue'] || 'Check My Queue')}
-                  </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                    {(t['cust_view_ticket_people_ahead_waiting_time'] || 'View ticket, people ahead & waiting time')}
-                  </p>
-                </div>
-                <span className="mt-3 text-xs font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  {(t['cust_live_ticket_status'] || 'Live Ticket Status')} →
-                </span>
-              </button>
-
-              {/* 4. View My Feedback */}
-              <button
-                onClick={() => setActiveSection('feedback')}
-                className="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200/90 dark:border-slate-700 shadow-xs hover:border-violet-500 dark:hover:border-violet-400 hover:shadow-md transition-all text-left flex flex-col justify-between group cursor-pointer relative overflow-hidden"
-              >
-                <div className="w-11 h-11 rounded-xl bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 flex items-center justify-center mb-3 group-hover:bg-violet-600 group-hover:text-white transition-colors">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
-                  </svg>
-                </div>
-                <div>
-                  <h4 className="font-bold text-slate-900 dark:text-white text-base group-hover:text-violet-700 dark:group-hover:text-violet-300 transition-colors">
-                    {(t['cust_view_my_feedback'] || 'View My Feedback')}
-                  </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                    {(t['cust_review_or_submit_feedback_when_eligible'] || 'Review or submit feedback when eligible')}
-                  </p>
-                </div>
-                <span className="mt-3 text-xs font-bold text-violet-700 dark:text-violet-300 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  {(t['cust_rate_review'] || 'Rate & Review')} →
-                </span>
-              </button>
-            </div>
-          </div>
 
           {/* C. Summary Cards (Section 2.C) */}
           <div>
