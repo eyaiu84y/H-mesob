@@ -7,7 +7,7 @@ const API_URL = 'http://localhost:5000/api';
 const testUsers = {
   SUPER_ADMIN: { email: 'superadmin@mesobcenterh.gov.et', password: 'Admin@2026' },
   MESOB_MANAGER: { email: 'manager@mesobcenterh.gov.et', password: 'Manager@2026' },
-  INSTITUTION_MANAGER: { email: 'instmanager@mesobcenterh.gov.et', password: 'InstMgr@2026' },
+  INSTITUTION_MANAGER: { email: 'ezana22@mesobcenterh.gov.et', password: 'Ezana@2026' },
   EMPLOYEE: { email: 'employee@mesobcenterh.gov.et', password: 'Employee@2026' },
   TECHNICIAN: { email: 'technician@mesobcenterh.gov.et', password: 'Technician@2026' },
   CUSTOMER: { email: 'customer@gmail.com', password: 'Customer@2026' }
