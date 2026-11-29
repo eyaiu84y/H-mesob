@@ -459,7 +459,7 @@ export function AuthProvider({ children }) {
     }
   }
 
-  async function logout() {
+  async function logout(redirectTo = '/login') {
     try {
       await api.post('/auth/logout');
     } catch (error) {
@@ -468,7 +468,10 @@ export function AuthProvider({ children }) {
     
     removeToken();
     setUser(null);
-    window.location.href = '/';
+    const destination = (typeof redirectTo === 'string' && redirectTo && !redirectTo.includes('object Object'))
+      ? (redirectTo.startsWith('/') ? redirectTo : `/${redirectTo}`)
+      : '/login';
+    window.location.href = destination;
   }
 
   async function signup(name, email, password, role) {
