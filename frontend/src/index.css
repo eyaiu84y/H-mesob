@@ -21,7 +21,7 @@ html.lang-am textarea {
 
 
 /* ========== Form Controls & Search Bar Defaults ========== */
-input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([class*="bg-transparent"]):not([class*="!bg-transparent"]),
 textarea,
 select {
   background-color: #ffffff;

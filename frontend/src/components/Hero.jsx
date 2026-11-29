@@ -13,6 +13,7 @@ export default function Hero() {
   const { t, lang } = useApp();
   const navigate = useNavigate();
   const [current, setCurrent] = useState(0);
+  const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
     const duration = slides[current]?.duration || 5000;
@@ -24,8 +25,7 @@ export default function Hero() {
 
   function handleSearch(e) {
     e.preventDefault();
-    const input = e.target.querySelector('input');
-    const query = input?.value?.trim();
+    const query = searchQuery.trim();
 
     if (query) {
       // Navigate to service catalogue with search query as URL parameter
@@ -86,7 +86,7 @@ export default function Hero() {
           {/* Clean Search Bar */}
           <div className="w-full max-w-xl xl:max-w-2xl mx-auto px-2">
             <form className="relative" onSubmit={handleSearch}>
-              <div className="relative w-full flex items-center bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border border-white/40 dark:border-gray-700 rounded-full shadow-2xl p-1.5 sm:p-2 transition-all duration-300 focus-within:ring-2 focus-within:ring-[#314ea1]">
+              <div className="relative w-full flex items-center bg-white border border-gray-100 rounded-full shadow-xl hover:shadow-2xl p-1.5 sm:p-2 transition-all duration-300 focus-within:ring-4 focus-within:ring-[#314ea1]/20 focus-within:border-[#314ea1]">
                 <div className="pl-3 sm:pl-4 text-gray-400">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -94,9 +94,24 @@ export default function Hero() {
                 </div>
                 <input
                   type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={t.hero_search}
-                  className="w-full px-3 sm:px-4 py-2 sm:py-2.5 text-sm sm:text-base text-gray-900 dark:text-white placeholder-gray-500 bg-transparent focus:outline-none"
+                  style={{ backgroundColor: 'transparent' }}
+                  className="!bg-transparent w-full px-3 sm:px-4 py-2 sm:py-2.5 text-sm sm:text-base text-gray-900 placeholder:text-gray-400 focus:outline-none border-0 shadow-none ring-0"
                 />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="p-1 text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-100 transition mr-1 cursor-pointer"
+                    aria-label="Clear search"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </button>
+                )}
                 <button
                   type="submit"
                   className="bg-[#314ea1] hover:bg-[#1e3a8a] text-white px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 shadow-md cursor-pointer shrink-0 flex items-center gap-1.5"
