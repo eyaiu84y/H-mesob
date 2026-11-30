@@ -19,6 +19,17 @@ const server = app.listen(PORT, () => {
   startEmailWorker();
 });
 
+server.on('error', (err) => {
+  console.error('[SERVER] ❌ Server socket error:', err);
+});
+
+server.on('clientError', (err, socket) => {
+  console.warn('[SERVER] ⚠️ Client connection error:', err.message);
+  if (socket.writable) {
+    socket.end('HTTP/1.1 400 Bad Request\r\n\r\n');
+  }
+});
+
 // ─── Error Handlers ────────────────────────────────────────
 process.on('unhandledRejection', (reason, promise) => {
   console.error('[SERVER] ⚠️ Unhandled Rejection:', reason);
@@ -26,6 +37,10 @@ process.on('unhandledRejection', (reason, promise) => {
 
 process.on('uncaughtException', (err) => {
   console.error('[SERVER] ❌ Uncaught Exception:', err);
+});
+
+process.on('exit', (code) => {
+  console.log(`[SERVER] ℹ️ Process exit event triggered with code: ${code}`);
 });
 
 // ─── Graceful Shutdown ─────────────────────────────────────
@@ -39,6 +54,14 @@ process.on('SIGINT', () => {
   console.log('\n⚠️  SIGINT signal received: closing HTTP server');
   stopEmailWorker();
   server.close(() => process.exit(0));
+});
+
+process.on('SIGBREAK', () => {
+  console.log('\n⚠️  SIGBREAK signal received: ignoring to keep server running');
+});
+
+process.on('SIGHUP', () => {
+  console.log('\n⚠️  SIGHUP signal received: ignoring to keep server running');
 });
 
 export default app;
