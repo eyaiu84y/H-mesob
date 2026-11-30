@@ -19,6 +19,15 @@ const server = app.listen(PORT, () => {
   startEmailWorker();
 });
 
+// ─── Error Handlers ────────────────────────────────────────
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('[SERVER] ⚠️ Unhandled Rejection:', reason);
+});
+
+process.on('uncaughtException', (err) => {
+  console.error('[SERVER] ❌ Uncaught Exception:', err);
+});
+
 // ─── Graceful Shutdown ─────────────────────────────────────
 process.on('SIGTERM', () => {
   console.log('\n⚠️  SIGTERM signal received: closing HTTP server');
